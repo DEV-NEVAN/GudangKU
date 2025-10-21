@@ -16,7 +16,7 @@ $query="INSERT INTO tb_user(username,email,password,repassword)
 
 		if ($hasil) {
 			$_SESSION['alert'] = " selamat akun anda sudah terdaftar ";
-			header('location:formlogin.php');
+			header('location:index.php');
 		}else{
 			echo "gagal";
 		}

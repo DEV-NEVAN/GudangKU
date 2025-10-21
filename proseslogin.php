@@ -11,7 +11,7 @@ session_start();
 		header("location:formutama.php");
 	}else{
 		$_SESSION['alert'] = "username atau password salah, jika akun belum terdaftar silahkan Registrasi terlebih dahulu ";
-			header("location:formlogin.php");
+			header("location:index.php");
 	}
 
  ?>
