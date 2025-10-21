@@ -1,0 +1,146 @@
+/* Styling for the sidebar */
+    .sidebar {
+        height: 0; /* Sidebar disembunyikan (tinggi awal 0) */
+        width: 100%; /* Lebar penuh pada layar kecil */
+        background-color: #1282b2;
+        overflow: hidden; /* Sembunyikan konten saat tinggi sidebar 0 */
+        transition: height 0.3s ease; /* Animasi perubahan tinggi */
+    }
+
+    /* Aturan saat sidebar ditampilkan */
+    .sidebar.show {
+        height: 250px; /* Tinggi sidebar ketika ditampilkan, sesuaikan sesuai keinginan */
+    }
+
+    /* Styling untuk link dalam sidebar */
+    .sidebar a {
+        padding: 15px;
+        text-decoration: none;
+        font-size: 18px;
+        color: white;
+        display: block;
+    }
+
+    /* Hover effect untuk link sidebar */
+    .sidebar a:hover {
+        border-radius: 10px;
+        background-color: #9fc5e8;
+        color: white;
+        text-decoration: none;
+    }
+
+    /* Untuk layout besar (lebih dari 768px) */
+    @media (min-width: 768px) {
+        .sidebar {
+        height: 100vh;
+        position: fixed;
+        text-decoration: none;
+        top: 0;
+        left: 0;
+        padding: 15px;
+        padding-top: 20px;
+        width: 225px;
+        background-color: #1282b2;
+        }
+
+        /* Konten utama berada di sebelah kanan sidebar */
+        .content {
+            margin-left: 250px; /* Beri ruang untuk sidebar */
+            padding: 20px;
+        }
+
+        
+    }
+
+    /* Saat layout kecil (max-width: 767px), sembunyikan head dan foot */
+    @media (max-width: 767px) {
+        .sidebar {
+        height: 0;
+        width: 100%;
+        transition: height 0.3s ease;
+        }
+
+        .sidebar.show {
+            height: 250px;
+            padding: 15px;
+        }
+
+        .content {
+            margin-left: 0;
+            padding: 20px;
+        }
+        
+        table thead, table tfoot {
+            display: none; /* Sembunyikan header dan footer pada layout kecil */
+        }
+
+
+    }
+
+    /* Spacing adjustment */
+    .content {
+        padding: 20px;
+        transition: margin-left 0.3s ease;
+    }
+
+    @media (max-width: 768px) {
+        .sidebar.show + .content {
+            margin-top: 20px; /* Add spacing when sidebar shows */
+        }
+    }
+
+
+
+    /* Style for the button (toggle) */
+    .btn-toggle {
+        background-color: transparent;
+        border: none;
+        color: white;
+        font-size: 24px;
+    }
+
+    .btn-toggle i {
+        color: grey;
+    }
+
+    .table-responsive-stack {
+    width: 100%;
+    overflow-x: auto;
+        -webkit-overflow-scrolling: touch; /* Smooth scrolling on touch devices */
+    }
+
+    .table-responsive-stack td {
+        word-wrap: break-word;
+        white-space: nowrap; /* Mencegah teks meluap */
+    }
+
+    .table-responsive-stack th,
+    .table-responsive-stack td {
+        display: block;
+        text-align: left;
+    }
+
+    /* Warna lebih muda dan putih untuk baris tabel */
+    table tbody tr:nth-child(odd) {
+        background-color: #cce7f3; /* Biru lebih muda */
+        color: white; /* Teks berwarna putih */
+    }
+
+    table tbody tr:nth-child(even) {
+        background-color: white; /* Putih */
+        color: black; /* Teks berwarna hitam pada baris putih */
+    }
+
+    /* Memastikan teks di kolom biru tetap putih */
+    table tbody tr:nth-child(odd) td {
+        color: white;
+    }
+
+
+    @media (min-width: 768px) {
+        .table-responsive-stack th,
+        .table-responsive-stack td {
+            display: table-cell;
+            text-align: left;
+        }
+    }
